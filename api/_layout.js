@@ -89,7 +89,7 @@ footer strong{color:var(--gold-light)}
 @media (max-width:420px){.brand span{font-size:.9rem}.call{display:none}}
 `;
 
-function layout({ title, description, canonical, image, body, jsonLd, status, active, ogType, wide }) {
+function layout({ title, description, canonical, image, body, jsonLd, status, active, ogType, wide, noindex }) {
   active = active || '/tin-tuc.html';
   return `<!DOCTYPE html>
 <html lang="vi">
@@ -99,7 +99,7 @@ function layout({ title, description, canonical, image, body, jsonLd, status, ac
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 ${status === 404 ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${esc(canonical)}">
-<meta name="robots" content="index, follow, max-image-preview:large">`}
+<meta name="robots" content="${noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}">`}
 <meta property="og:type" content="${ogType || 'article'}">
 <meta property="og:site_name" content="Kiến Trúc Đá Tâm Linh">
 <meta property="og:title" content="${esc(title)}">

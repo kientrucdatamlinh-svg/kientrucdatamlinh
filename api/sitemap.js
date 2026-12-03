@@ -46,7 +46,7 @@ module.exports = function handler(req, res) {
   const add = (p, freq, pri) => urls.push(`  <url>\n    <loc>${x(SITE + p)}</loc>\n    <changefreq>${freq}</changefreq>\n    <priority>${pri}</priority>\n  </url>`);
   CATEGORIES.forEach(c => add(categoryPath(c), 'weekly', '0.9'));
   products.forEach(p => add(productPath(p), 'monthly', '0.7'));
-  projects.forEach(p => add(projectPath(p), 'monthly', '0.6'));
+  projects.filter(p => !(p.cat_code === 'khuonvien3d' && /^khu s\u1ed1 \d+$/i.test(String(p.title).trim()))).forEach(p => add(projectPath(p), 'monthly', '0.6'));
 
   res.statusCode = 200;
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');

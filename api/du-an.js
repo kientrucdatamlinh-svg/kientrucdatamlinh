@@ -6,6 +6,10 @@
 const { SITE, CATEGORIES, slugify, productPath, projectPath, categoryPath, loadData } = require('./_articles');
 const { esc, plain, cut, absUrl, layout, sendHtml, redirect, notFoundPage, HOTLINE, TEL, imgSrc, thumb } = require('./_layout');
 
+// Trang 3D chỉ có tên "Khu Số N" và mô tả mẫu chung: Google coi là trang mỏng, trùng lặp.
+// Tạm noindex (vẫn follow) cho tới khi viết lại tên + mô tả riêng.
+function isThin3d(p) { return p.cat_code === 'khuonvien3d' && /^khu s\u1ed1 \d+$/i.test(String(p.title).trim()); }
+
 module.exports = function handler(req, res) {
   const raw = String((req.query && req.query.path) || '').replace(/\/+$/, '').replace(/\.html$/, '');
   const m = raw.match(/-(\d+)$/);
@@ -54,5 +58,5 @@ ${prods.length ? `<section class="rel"><h2>Mẫu ${esc(cat.name.toLowerCase())} 
 ${others.length ? `<section class="rel"><h2>Công trình khác</h2><ul>${others.map(x => `<li><a href="${projectPath(x)}">${esc(x.title)}<small>${esc(x.location || '')}</small></a></li>`).join('')}</ul></section>` : ''}
 <a class="back" href="/du-an.html">← Xem tất cả công trình</a>`;
 
-  sendHtml(res, 200, layout({ title, description, canonical, image: absUrl(imgs[0] || p.img), body, jsonLd, active: '/du-an.html' }));
+  sendHtml(res, 200, layout({ title, description, canonical, image: absUrl(imgs[0] || p.img), body, jsonLd, active: '/du-an.html', noindex: isThin3d(p) }));
 };
