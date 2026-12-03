@@ -67,6 +67,10 @@
       "destination": "/api/so-do-trang"
     },
     {
+      "source": "/da-my-nghe-ninh-binh",
+      "destination": "/api/da-my-nghe"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
     },
@@ -104,6 +108,9 @@
       "includeFiles": "{live_overrides.json,product_descriptions.json,product_info.json}"
     },
     "api/so-do-trang.js": {
+      "includeFiles": "{live_overrides.json,product_descriptions.json,product_info.json}"
+    },
+    "api/da-my-nghe.js": {
       "includeFiles": "{live_overrides.json,product_descriptions.json,product_info.json}"
     }
   }

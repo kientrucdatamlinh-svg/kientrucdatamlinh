@@ -126,7 +126,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 <footer>
 <p><strong>Kiến Trúc Đá Tâm Linh</strong> – Xưởng đá mỹ nghệ, lăng mộ đá tại làng nghề Ninh Vân, Hoa Lư, Ninh Bình.</p>
 <p>KTS Nguyễn Văn Hướng · Hotline/Zalo: <a href="tel:${TEL}">${HOTLINE}</a></p>
-<p><a href="/tin-tuc.html">Tin tức</a> · <a href="/san-pham.html">Sản phẩm</a> · <a href="/du-an.html">Dự án</a> · <a href="/gioi-thieu.html">Giới thiệu</a> · <a href="/lien-he.html">Liên hệ</a> · <a href="/so-do-trang">Sơ đồ trang</a></p>
+<p><a href="/da-my-nghe-ninh-binh">Đá mỹ nghệ Ninh Bình</a> · <a href="/tin-tuc.html">Tin tức</a> · <a href="/san-pham.html">Sản phẩm</a> · <a href="/du-an.html">Dự án</a> · <a href="/gioi-thieu.html">Giới thiệu</a> · <a href="/lien-he.html">Liên hệ</a> · <a href="/so-do-trang">Sơ đồ trang</a></p>
 </footer>
 <div class="float"><a class="btn btn-gold" href="tel:${TEL}">📞 Gọi ngay</a><a class="btn btn-line" href="https://zalo.me/${TEL}" target="_blank" rel="noopener">💬 Chat Zalo</a></div>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>

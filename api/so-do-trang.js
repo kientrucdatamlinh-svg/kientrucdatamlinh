@@ -6,7 +6,7 @@
 const { SITE, CATEGORIES, articlePath, productPath, projectPath, categoryPath, loadData } = require('./_articles');
 const { esc, layout, sendHtml, absUrl } = require('./_layout');
 
-const MAIN = [['/', 'Trang chủ'], ['/san-pham.html', 'Sản phẩm'], ['/du-an.html', 'Dự án đã làm'], ['/bao-gia.html', 'Báo giá'],
+const MAIN = [['/', 'Trang chủ'], ['/da-my-nghe-ninh-binh', 'Đá mỹ nghệ Ninh Bình – giá, chất liệu, quy trình'], ['/san-pham.html', 'Sản phẩm'], ['/du-an.html', 'Dự án đã làm'], ['/bao-gia.html', 'Báo giá'],
   ['/phong-thuy.html', 'Phong thủy'], ['/lap-dat.html', 'Lắp đặt'], ['/tin-tuc.html', 'Tin tức'], ['/gioi-thieu.html', 'Giới thiệu'], ['/lien-he.html', 'Liên hệ']];
 
 module.exports = function handler(req, res) {

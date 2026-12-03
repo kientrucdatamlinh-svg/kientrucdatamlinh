@@ -17,6 +17,7 @@ const PAGES = [
   ['/lap-dat.html', 'monthly', '0.7'],
   ['/gioi-thieu.html', 'monthly', '0.7'],
   ['/lien-he.html', 'monthly', '0.7'],
+  ['/da-my-nghe-ninh-binh', 'weekly', '0.9'],
   ['/so-do-trang', 'weekly', '0.5']
 ];
 
