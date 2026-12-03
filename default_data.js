@@ -4213,7 +4213,7 @@ const DEFAULT_SITE_CONFIG = {
   hotline: '0397.247.333',
   techPhone: '0347.836.777',
   zalo: 'https://zalo.me/0397247333',
-  address: 'Làng nghề Đá mỹ nghệ Ninh Vân 2, Ninh Vân, Hoa Lư, Ninh Bình',
+  address: 'Tổ dân phố Xuân Vũ, Phường Nam Hoa Lư, Ninh Bình (làng nghề đá Ninh Vân)',
   metaTitle: 'Kiến Trúc Đá Tâm Linh Ninh Bình - Thiết Kế Thi Công Lăng Mộ Đá Đỉnh Cao',
   metaDesc: 'Thiết kế thi công lăng mộ đá, nhà thờ họ, mộ đá khối chuẩn phong thủy thước Lỗ Ban 38.8cm bởi KTS Nguyễn Văn Hướng.',
   focusKeywords: 'lăng mộ đá ninh bình, kiến trúc đá tâm linh, mộ đá xanh rêu, nhà thờ họ bằng đá, kts nguyễn văn hướng'
