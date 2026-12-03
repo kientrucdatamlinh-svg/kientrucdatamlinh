@@ -1494,3 +1494,40 @@
     }
 }
 
+
+/* ==========================================================================
+   CHỮ TO, DỄ ĐỌC CHO NGƯỜI LỚN TUỔI XEM BẰNG ĐIỆN THOẠI (03/12/2026)
+   Ghi đè các cỡ chữ nhỏ (0.6–0.75rem) ở trên. Đặt cuối file để thắng các quy tắc cũ.
+   ========================================================================== */
+@media (max-width: 768px) {
+    body { font-size: 16px !important; line-height: 1.65 !important; }
+    p, li, td, th, dd, dt, label, blockquote { font-size: 16px !important; line-height: 1.65 !important; }
+    h1 { font-size: 26px !important; line-height: 1.3 !important; }
+    h2 { font-size: 22px !important; line-height: 1.35 !important; overflow-wrap: anywhere; }
+    h3 { font-size: 18px !important; line-height: 1.4 !important; }
+    h1, h2, h3, h4 { overflow-wrap: anywhere; }
+
+    /* Dự án và bài viết: 1 cột, ảnh lớn, chữ rõ */
+    .portfolio-grid, #articlesGrid, .article-grid, .news-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+    .portfolio-card p, .portfolio-card.project-card p, .article-card p, .news-card p { font-size: 15px !important; }
+    .portfolio-card h3, .article-card h3, .news-card h3 { font-size: 18px !important; }
+
+    /* Sản phẩm: giữ 2 cột nhưng chữ đủ to */
+    .product-info h3, .product-grid h3 { font-size: 15px !important; line-height: 1.4 !important; }
+    .product-meta span, .product-meta { font-size: 13.5px !important; }
+    .product-grid p { font-size: 14px !important; }
+
+    /* Nút bấm: chữ to, dễ chạm (tối thiểu 44px) */
+    button, .btn, .btn-gold, .btn-outline, a.btn { font-size: 15px !important; min-height: 44px; }
+    .cat-pill, .filter-btn { font-size: 15px !important; min-height: 40px; }
+
+    /* Chân trang và liên kết */
+    .footer-col h3 { font-size: 17px !important; }
+    .footer-col a, .footer-col li, .footer-contact-item span, .footer-contact-item,
+    .footer-bottom p, .footer-bottom-links a, .footer-seo-links, .footer-seo-links a { font-size: 15px !important; line-height: 1.9 !important; }
+    .logo-text span, .logo-text small { font-size: 12px !important; }
+
+    /* Bảng (thước Lỗ Ban…) không bị cắt: kéo ngang trong khung */
+    table, .loban-table { display: block !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+    .loban-table th, .loban-table td { padding: 10px 12px !important; white-space: nowrap; }
+}
