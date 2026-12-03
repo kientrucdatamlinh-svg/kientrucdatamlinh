@@ -1530,4 +1530,19 @@
     /* Bảng (thước Lỗ Ban…) không bị cắt: kéo ngang trong khung */
     table, .loban-table { display: block !important; max-width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
     .loban-table th, .loban-table td { padding: 10px 12px !important; white-space: nowrap; }
+    /* Ảnh thẻ: giữ đúng tỉ lệ 4:3, không bị ép dẹt khi thẻ rộng 1 cột */
+    .portfolio-card.project-card > div:first-child,
+    #homeNewsGrid article > div:first-child, .news-grid article > div:first-child,
+    .article-grid .article-card .article-img-wrap, .article-card-img,
+    .product-card .product-img {
+        height: auto !important; min-height: 0 !important; max-height: none !important;
+        aspect-ratio: 4 / 3 !important;
+    }
+    .portfolio-card.project-card > div:first-child img,
+    #homeNewsGrid article > div:first-child img, .news-grid article > div:first-child img,
+    .article-grid .article-card .article-img-wrap img, .article-card-img img,
+    .product-card .product-img img {
+        height: 100% !important; width: 100% !important; object-fit: cover !important; display: block !important;
+    }
 }
+
