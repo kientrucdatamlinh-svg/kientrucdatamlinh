@@ -1546,3 +1546,21 @@
     }
 }
 
+/* Lượt 2 (03/12 16:50): các chữ còn 9–12px trên điện thoại, đặt tiền tố :root:root:root để thắng quy tắc cũ */
+@media (max-width: 768px) {
+    :root:root:root .product-info h3, :root:root:root .product-info h3 a { font-size: 15px !important; line-height: 1.4 !important; }
+    :root:root:root .product-meta, :root:root:root .product-meta span { font-size: 13.5px !important; }
+    :root:root:root .article-card-title, :root:root:root .article-card-title a { font-size: 17px !important; line-height: 1.45 !important; }
+    :root:root:root .article-meta, :root:root:root .article-meta span, :root:root:root .popular-date { font-size: 14px !important; }
+    :root:root:root .read-more-btn, :root:root:root .btn-gold, :root:root:root .btn-outline, :root:root:root .hero-btns a { font-size: 15px !important; }
+    :root:root:root .stat-item p { font-size: 13px !important; }
+    :root:root:root .hero-tagline, :root:root:root .section-badge, :root:root:root .section-badge span { font-size: 13px !important; }
+    :root:root:root .product-tag, :root:root:root .article-tag, :root:root:root .portfolio-card.project-card > div:first-child > span,
+    :root:root:root .featured-img-wrap span { font-size: 12.5px !important; padding: 3px 7px !important; }
+    :root:root:root .footer-col p, :root:root:root .footer-col a, :root:root:root .footer-col li { font-size: 15px !important; line-height: 1.8 !important; }
+    :root:root:root .cat-pill { font-size: 15px !important; }
+    :root:root:root #homeNewsGrid article div, :root:root:root #homeNewsGrid article a { font-size: 15px !important; }
+    :root:root:root #homeNewsGrid article h3, :root:root:root #homeNewsGrid article h3 a { font-size: 17px !important; }
+    :root:root:root .fs-field-note, :root:root:root .loban-badge { font-size: 14px !important; }
+    :root:root:root #homeNewsGrid article span { font-size: 12.5px !important; padding: 3px 7px !important; }
+}
