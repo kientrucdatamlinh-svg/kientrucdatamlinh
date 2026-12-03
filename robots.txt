@@ -4,6 +4,8 @@ Allow: /
 Disallow: /admin.html
 Disallow: /ktdtl_tracker.js
 Disallow: /api/
+Disallow: /image/
+Disallow: /images/nen/m/$
 
 User-agent: Googlebot
 User-agent: Google-Extended
@@ -18,5 +20,7 @@ User-agent: Applebot
 Allow: /
 Disallow: /admin.html
 Disallow: /api/
+Disallow: /image/
+Disallow: /images/nen/m/$
 
 Sitemap: https://kientrucdatamlinh.com/sitemap.xml
