@@ -1508,9 +1508,9 @@
     h1, h2, h3, h4 { overflow-wrap: anywhere; }
 
     /* Dự án và bài viết: 1 cột, ảnh lớn, chữ rõ */
-    .portfolio-grid, #articlesGrid, .article-grid, .news-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
-    .portfolio-card p, .portfolio-card.project-card p, .article-card p, .news-card p { font-size: 15px !important; }
-    .portfolio-card h3, .article-card h3, .news-card h3 { font-size: 18px !important; }
+    #homeExecutedGrid, #homeD3Grid, #homeNewsGrid, #executedGrid, #d3Grid, #articlesGrid, .portfolio-grid, .article-grid, .news-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+    .portfolio-card p, .portfolio-card.project-card p, .portfolio-card.project-card span, .article-card p, .news-card p { font-size: 15px !important; }
+    .portfolio-card h3, .portfolio-card.project-card h3, .article-card h3, .news-card h3 { font-size: 18px !important; }
 
     /* Sản phẩm: giữ 2 cột nhưng chữ đủ to */
     .product-info h3, .product-grid h3 { font-size: 15px !important; line-height: 1.4 !important; }
