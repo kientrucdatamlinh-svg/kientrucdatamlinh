@@ -1,7 +1,22 @@
+# Cho phép mọi công cụ tìm kiếm và trợ lý AI đọc website (Google, Bing, ChatGPT, Gemini, Perplexity, Claude…)
 User-agent: *
 Allow: /
 Disallow: /admin.html
 Disallow: /ktdtl_tracker.js
+Disallow: /api/
+
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Applebot
+Allow: /
+Disallow: /admin.html
 Disallow: /api/
 
 Sitemap: https://kientrucdatamlinh.com/sitemap.xml

@@ -55,7 +55,7 @@ module.exports = function handler(req, res) {
     ['Nơi chế tác', 'Làng nghề đá Ninh Vân, Hoa Lư, Ninh Bình'], ['Số ảnh thực tế', imgs.length ? String(imgs.length) : '']]
     .filter(r => r[1]);
 
-  // Không dùng schema Product: thiếu giá/đánh giá sẽ bị Search Console báo lỗi. Chỉ dùng breadcrumb.
+  // Breadcrumb cho mọi trang; Product chỉ khi có "Giá tham khảo: Từ … triệu" (thiếu giá Search Console sẽ báo lỗi).
   const jsonLd = [{
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
     itemListElement: [
@@ -64,6 +64,22 @@ module.exports = function handler(req, res) {
       { '@type': 'ListItem', position: 3, name: p.title, item: canonical }
     ]
   }];
+  // Dữ liệu sản phẩm cho Google/Bing: dùng đúng khoảng giá đang ghi trên trang (không tự thêm số)
+  const pm = String(info.price || '').match(/^\s*Từ\s+([\d.,]+)\s*triệu\s*$/i);
+  const prodLd = {
+    '@context': 'https://schema.org', '@type': 'Product', name: p.title, url: canonical,
+    image: imgs.slice(0, 5).map(absUrl), description: cut(plain(p.desc || ''), 300) || p.title,
+    brand: { '@type': 'Brand', name: 'Kiến Trúc Đá Tâm Linh' },
+    manufacturer: { '@type': 'Organization', name: 'Kiến Trúc Đá Tâm Linh', url: SITE + '/' },
+    category: cat ? cat.name : catName
+  };
+  if (p.material) prodLd.material = p.material;
+  if (pm) {
+    const tr = v => Math.round(parseFloat(v.replace(',', '.')) * 1e6);
+    const seller = { '@type': 'Organization', name: 'Kiến Trúc Đá Tâm Linh' };
+    prodLd.offers = { '@type': 'AggregateOffer', priceCurrency: 'VND', lowPrice: tr(pm[1]), offerCount: 1, availability: 'https://schema.org/InStock', url: canonical, seller };
+    jsonLd.push(prodLd); // chỉ gắn Product khi có giá thật, tránh lỗi Search Console
+  }
 
   const body = `<article>
 <div class="crumb"><a href="/">Trang chủ</a> › <a href="/san-pham.html">Sản phẩm</a> › ${cat ? `<a href="${categoryPath(cat)}">${esc(cat.name)}</a>` : esc(catName)}</div>

@@ -50,9 +50,22 @@
           "value": "public, max-age=3600, stale-while-revalidate=86400"
         }
       ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
     }
   ],
   "rewrites": [
+    {
+      "source": "/so-do-trang",
+      "destination": "/api/so-do-trang"
+    },
     {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
@@ -88,6 +101,9 @@
       "includeFiles": "{live_overrides.json,product_descriptions.json,product_info.json}"
     },
     "api/danh-muc.js": {
+      "includeFiles": "{live_overrides.json,product_descriptions.json,product_info.json}"
+    },
+    "api/so-do-trang.js": {
       "includeFiles": "{live_overrides.json,product_descriptions.json,product_info.json}"
     }
   }

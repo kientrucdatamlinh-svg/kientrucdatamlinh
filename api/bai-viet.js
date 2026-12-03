@@ -79,9 +79,13 @@ module.exports = function handler(req, res) {
     '@context': 'https://schema.org', '@type': 'Article',
     headline: a.title, description, image: [image],
     datePublished: iso || undefined, dateModified: iso || undefined,
-    author: { '@type': 'Person', name: a.author || 'KTS Nguyễn Văn Hướng' },
-    publisher: { '@type': 'Organization', name: 'Kiến Trúc Đá Tâm Linh',
-      logo: { '@type': 'ImageObject', url: SITE + '/images/logo/icon-512.png' } },
+    author: { '@type': 'Person', name: a.author || 'KTS Nguyễn Văn Hướng', url: SITE + '/gioi-thieu.html',
+      jobTitle: 'Kiến trúc sư, người sáng lập Kiến Trúc Đá Tâm Linh',
+      worksFor: { '@type': 'Organization', name: 'Kiến Trúc Đá Tâm Linh', url: SITE + '/' } },
+    publisher: { '@type': 'Organization', name: 'Kiến Trúc Đá Tâm Linh', url: SITE + '/',
+      logo: { '@type': 'ImageObject', url: SITE + '/images/logo/icon-512.png' },
+      sameAs: ['https://www.facebook.com/profile.php?id=61586401810971', 'https://www.youtube.com/@KienTrucDaTamLinh',
+        'https://www.tiktok.com/@kientrucdatamlinh', 'https://maps.app.goo.gl/85hWbCchgo16BHa26'] },
     mainEntityOfPage: canonical, inLanguage: 'vi'
   }, {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -96,9 +100,12 @@ module.exports = function handler(req, res) {
 <div class="crumb"><a href="/">Trang chủ</a> › <a href="/tin-tuc.html">Tin tức</a> › ${esc(catName)}</div>
 <a class="tag" href="/tin-tuc.html">${esc(catName)}</a>
 <h1>${esc(a.title)}</h1>
-<div class="meta"><span>✍️ ${esc(a.author || 'KTS Nguyễn Văn Hướng')}</span>${a.date ? `<span>📅 ${iso ? `<time datetime="${iso}">${esc(a.date)}</time>` : esc(a.date)}</span>` : ''}${a.readTime ? `<span>⏱ ${esc(a.readTime)} đọc</span>` : ''}</div>
+<div class="meta"><span>✍️ <a href="/gioi-thieu.html" rel="author" style="color:inherit">${esc(a.author || 'KTS Nguyễn Văn Hướng')}</a></span>${a.date ? `<span>📅 ${iso ? `<time datetime="${iso}">${esc(a.date)}</time>` : esc(a.date)}</span>` : ''}${a.readTime ? `<span>⏱ ${esc(a.readTime)} đọc</span>` : ''}</div>
 ${a.image ? `<img class="hero" src="${esc(a.image.startsWith('http') ? a.image : '/' + a.image.replace(/^\/+/, ''))}" alt="${esc(a.title)}" width="1200" height="675" fetchpriority="high">` : ''}
 <div class="content">${fixContent(a.content, byId)}</div>
+<aside class="rel" style="margin-top:28px;padding:16px 18px;border:1px solid var(--navy-light);border-radius:10px;background:var(--navy-dark)">
+<p style="margin:0"><strong style="color:var(--white)">Người viết: <a href="/gioi-thieu.html" rel="author">KTS Nguyễn Văn Hướng</a></strong> – kiến trúc sư, người sáng lập Kiến Trúc Đá Tâm Linh, hơn 10 năm thiết kế và thi công lăng mộ, nhà thờ họ bằng đá tại làng nghề Ninh Vân, Hoa Lư, Ninh Bình. Bài viết dựa trên kinh nghiệm làm công trình thực tế của xưởng.</p>
+</aside>
 </article>
 <section class="cta">
 <h2>Cần tư vấn, báo giá lăng mộ đá?</h2>

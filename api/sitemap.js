@@ -16,7 +16,8 @@ const PAGES = [
   ['/tin-tuc.html', 'daily', '0.8'],
   ['/lap-dat.html', 'monthly', '0.7'],
   ['/gioi-thieu.html', 'monthly', '0.7'],
-  ['/lien-he.html', 'monthly', '0.7']
+  ['/lien-he.html', 'monthly', '0.7'],
+  ['/so-do-trang', 'weekly', '0.5']
 ];
 
 function x(s) {
