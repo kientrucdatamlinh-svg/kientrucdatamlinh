@@ -21,6 +21,16 @@ module.exports = function handler(req, res) {
   const faqs = articles.filter(a => /\?/.test(a.title) && hasKw(a.title)).sort(byNewest).slice(0, 8);
   const guides = articles.filter(a => !/\?/.test(a.title) && hasKw(a.title)).sort(byNewest).slice(0, 6);
 
+  // Khối "Trả lời nhanh": 2–3 câu nói thẳng làm gì, ở đâu, bao nhiêu mẫu, đã làm ở tỉnh nào, giá (để Google AI / ChatGPT trích).
+  const places = [...new Set(projs.map(x => String(x.location || '').trim()).filter(x => x && !/^nghĩa trang/i.test(x)))].slice(0, 6);
+  const giaKhuLang = (cat.code === 'mo' || cat.code === 'langtho')
+    ? ' Khu lăng mộ trọn gói có giá từ khoảng 200 triệu, từ khoảng 300 triệu hoặc từ khoảng 400 triệu tuỳ quy mô.'
+    : ' Giá từng mẫu khác nhau theo kích thước và loại đá, gửi ảnh mẫu qua Zalo để được báo giá.';
+  const quick = `Kiến Trúc Đá Tâm Linh là xưởng đá ở làng nghề Ninh Vân (Hoa Lư, Ninh Bình), thiết kế và chế tác ${cat.name.toLowerCase()} theo kích thước, chất liệu và hoa văn gia đình chọn, vận chuyển và lắp đặt tận nơi.`
+    + (items.length ? ` Trang này có ${items.length} mẫu thực tế của xưởng.` : '')
+    + (places.length ? ` Công trình liên quan đã làm tại: ${places.join(', ')}.` : '')
+    + giaKhuLang + ` Gọi/Zalo ${HOTLINE}.`;
+
   const canonical = SITE + categoryPath(cat);
   const title = cat.h1 + (items.length ? ` – ${items.length} Mẫu Thực Tế` : '') + ' | Kiến Trúc Đá Tâm Linh';
   const description = (cat.intro + ' Gọi/Zalo ' + HOTLINE + '.').slice(0, 158);
@@ -40,6 +50,7 @@ module.exports = function handler(req, res) {
 
   const body = `<div class="crumb"><a href="/">Trang chủ</a> › <a href="/san-pham.html">Sản phẩm</a> › ${esc(cat.name)}</div>
 <h1>${esc(cat.h1)}</h1>
+<div class="quick" style="border-left:4px solid #b8923a;background:#faf6ec;padding:12px 16px;margin:12px 0;border-radius:6px"><b>Trả lời nhanh:</b> ${esc(quick)}</div>
 <p class="lead">${esc(cat.intro)}</p>
 <div class="chips">${CATEGORIES.map(c => `<a href="${categoryPath(c)}"${c === cat ? ' class="on"' : ''}>${esc(c.name)}</a>`).join('')}</div>
 ${items.length ? `<div class="grid">${items.map(p => `<a class="card" href="${productPath(p)}"><img src="${esc(thumb(p.imgs[0]))}" alt="${esc(p.title)}" loading="lazy" width="400" height="300"><b>${esc(p.title)}</b><small>${esc(p.material || '')}${p.imgs.length > 1 ? ' · ' + p.imgs.length + ' ảnh' : ''}</small></a>`).join('')}</div>` : '<p>Đang cập nhật mẫu.</p>'}
