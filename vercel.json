@@ -30,6 +30,41 @@
       "source": "/san-pham/cuon-thu-rong-thoi-li-da-xanh-reu",
       "destination": "/san-pham/cuon-thu-co-cot",
       "permanent": true
+    },
+    {
+      "source": "/san-pham/cot-dong-tru-xanh-den-kt-90x90x672",
+      "destination": "/nha-tho-ho-bang-da",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/lan-can-da-granit-tram-sen-hoa",
+      "destination": "/lan-can-da",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/lang-don-da-xanh-reu-2-mai",
+      "destination": "/lang-tho-da",
+      "permanent": true
+    },
+    {
+      "source": "/du-an/khu-so-1-23",
+      "destination": "/du-an.html",
+      "permanent": true
+    },
+    {
+      "source": "/image/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/images/nen/m",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/images/nen/m/",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [
