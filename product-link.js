@@ -36,3 +36,31 @@
   window.openGroupedProductModal = openProductPage;
   window.ktProductUrl = function (title) { return '/san-pham/' + slug(title); };
 })();
+
+/**
+ * Bấm xem một công trình (dự án) -> chuyển sang trang riêng /du-an/<ten>-<id>
+ * thay cho cửa sổ nổi. Khớp projectPath() trong api/_articles.js.
+ */
+(function () {
+  function slug(text) {
+    return String(text || '')
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'bai-viet';
+  }
+  var oldOpen = window.openProjectModal;
+  function openProjectPage(idx) {
+    var p = null;
+    try { if (typeof projectsData !== 'undefined' && projectsData) p = projectsData[idx]; } catch (e) {}
+    if (p && p.title) {
+      var id = (p.id !== undefined && p.id !== null && p.id !== '') ? p.id : idx;
+      window.location.href = '/du-an/' + slug(p.title) + '-' + id;
+      return;
+    }
+    if (window.ktDataReady && !window.ktDataDone) { window.ktDataReady.then(function () { openProjectPage(idx); }); return; }
+    if (typeof oldOpen === 'function') oldOpen(idx);
+  }
+  if (typeof window.openProjectModal === 'function') window.openProjectModal = openProjectPage;
+})();
