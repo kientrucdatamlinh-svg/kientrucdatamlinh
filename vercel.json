@@ -30,6 +30,11 @@
       "source": "/san-pham/cuon-thu-rong-thoi-li-da-xanh-reu",
       "destination": "/san-pham/cuon-thu-co-cot",
       "permanent": true
+    },
+    {
+      "source": "/san-pham/lang-3-mai-kich-thuoc-3m2",
+      "destination": "/san-pham/lang-3-mai-kich-thuoc-3200x1470",
+      "permanent": true
     }
   ],
   "headers": [
