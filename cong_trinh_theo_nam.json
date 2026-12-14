@@ -1,0 +1,11 @@
+{
+  "_huong_dan": "Danh sách công trình, hạng mục đã thi công theo năm cho trang /cong-trinh-da-thi-cong. Năm nào chưa có công trình thì trang tự ẩn năm đó. Năm 2026 tự lấy các công trình thật đang có ở trang Dự án (lay_tu_du_an = true) rồi cộng thêm 'cong_trinh' nếu có. Mỗi công trình: ten (bắt buộc), dia_diem, hang_muc, chat_lieu, mo_ta, anh (danh sách đường dẫn ảnh đã đóng logo + SĐT, ví dụ /images/cong-trinh/2023/ten-anh.webp; để [] khi chưa có ảnh), link (không bắt buộc). CHỈ ghi công trình anh Hướng đã xác nhận, không tự điền.",
+  "nam": [
+    { "nam": 2026, "lay_tu_du_an": true, "cong_trinh": [] },
+    { "nam": 2025, "cong_trinh": [] },
+    { "nam": 2024, "cong_trinh": [] },
+    { "nam": 2023, "cong_trinh": [] },
+    { "nam": 2022, "cong_trinh": [] },
+    { "nam": 2021, "cong_trinh": [] }
+  ]
+}

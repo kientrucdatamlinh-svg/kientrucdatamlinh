@@ -68,6 +68,10 @@
   ],
   "rewrites": [
     {
+      "source": "/cong-trinh-da-thi-cong",
+      "destination": "/api/cong-trinh-da-thi-cong"
+    },
+    {
       "source": "/so-do-trang",
       "destination": "/api/so-do-trang"
     },
@@ -101,7 +105,7 @@
       "includeFiles": "{live_overrides.json,product_descriptions.json,product_info.json}"
     },
     "api/sitemap.js": {
-      "includeFiles": "{live_overrides.json,product_descriptions.json,product_info.json}"
+      "includeFiles": "{live_overrides.json,product_descriptions.json,product_info.json,cong_trinh_theo_nam.json}"
     },
     "api/san-pham.js": {
       "includeFiles": "{live_overrides.json,product_descriptions.json,product_info.json}"
@@ -117,6 +121,9 @@
     },
     "api/da-my-nghe.js": {
       "includeFiles": "{live_overrides.json,product_descriptions.json,product_info.json}"
+    },
+    "api/cong-trinh-da-thi-cong.js": {
+      "includeFiles": "{live_overrides.json,product_descriptions.json,product_info.json,cong_trinh_theo_nam.json}"
     }
   }
 }

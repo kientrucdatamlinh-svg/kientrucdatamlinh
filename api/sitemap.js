@@ -7,6 +7,9 @@
  */
 const { SITE, CATEGORIES, articlePath, productPath, projectPath, categoryPath, loadData, isoDate } = require('./_articles');
 
+// Trang công trình theo năm chỉ vào sơ đồ khi đã có từ 2 năm trở lên (lúc chỉ có 2026 thì trùng trang Dự án, đang noindex)
+const { loadYears } = require('./cong-trinh-da-thi-cong');
+
 const PAGES = [
   ['/', 'daily', '1.0'],
   ['/san-pham.html', 'weekly', '0.9'],
@@ -30,7 +33,8 @@ module.exports = function handler(req, res) {
   const dates = articles.map(a => isoDate(a.date)).filter(Boolean).sort();
   const newest = dates[dates.length - 1] || null;
 
-  const urls = PAGES.map(([p, freq, pri]) =>
+  const pages = loadYears().length > 1 ? PAGES.concat([['/cong-trinh-da-thi-cong', 'weekly', '0.8']]) : PAGES;
+  const urls = pages.map(([p, freq, pri]) =>
     `  <url>\n    <loc>${SITE}${p}</loc>\n` +
     (newest && (p === '/' || p === '/tin-tuc.html') ? `    <lastmod>${newest}</lastmod>\n` : '') +
     `    <changefreq>${freq}</changefreq>\n    <priority>${pri}</priority>\n  </url>`);
