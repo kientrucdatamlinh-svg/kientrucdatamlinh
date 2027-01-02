@@ -26,7 +26,7 @@ function absUrl(u) {
 }
 
 const NAV = [
-  ['/', 'Trang chủ'], ['/san-pham.html', 'Sản phẩm'], ['/du-an.html', 'Dự án'], ['/bao-gia.html', 'Báo giá'],
+  ['/', 'Trang chủ'], ['/san-pham.html', 'Sản phẩm'], ['/du-an.html', 'Dự án'], ['/cong-trinh-da-thi-cong', 'Đã thi công'], ['/bao-gia.html', 'Báo giá'],
   ['/phong-thuy.html', 'Phong thủy'], ['/lap-dat.html', 'Lắp đặt'], ['/tin-tuc.html', 'Tin tức'], ['/lien-he.html', 'Liên hệ']
 ];
 
@@ -39,7 +39,7 @@ a{color:var(--gold-light)}img{max-width:100%;height:auto}
 .top-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:16px;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--gold-light);font-family:'Lora',Georgia,serif;font-weight:700;font-size:1.05rem;line-height:1.2}
 .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
-.nav{display:flex;gap:18px;flex-wrap:wrap}.nav a{color:var(--silver);text-decoration:none;font-size:.92rem}.nav a:hover,.nav a.on{color:var(--gold-light)}
+.nav{display:flex;gap:14px;flex-wrap:wrap}.nav a{color:var(--silver);text-decoration:none;font-size:.92rem}.nav a:hover,.nav a.on{color:var(--gold-light)}
 .call{white-space:nowrap;background:var(--gold);color:#1a1205;text-decoration:none;font-weight:700;padding:8px 14px;border-radius:6px;font-size:.92rem}
 .wrap{max-width:820px;margin:0 auto;padding:22px 16px 40px}
 .crumb{font-size:.85rem;color:var(--gray);margin-bottom:14px}.crumb a{color:var(--gray);text-decoration:none}.crumb a:hover{color:var(--gold-light)}
